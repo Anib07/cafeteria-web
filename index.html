@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Cafetería Verde Alga</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+:root{
+  --primary:#1f7a5c;
+  --dark:#0f3e2e;
+  --accent:#bff0dc;
+  --bg:#f4fbf8;
+  --card:#ffffff;
+  --text:#102421;
+  --radius:20px;
+  --shadow:0 20px 40px rgba(0,0,0,.12);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Segoe UI",system-ui;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+
+/* ===== HEADER PROFESIONAL ===== */
+header{
+  background:linear-gradient(90deg,var(--dark),var(--primary));
+  padding:18px 0;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:var(--shadow);
+  transition:0.3s;
+}
+
+header:hover{
+  box-shadow:0 25px 50px rgba(0,0,0,.25);
+}
+
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:0 20px;
+}
+
+.nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  color:white;
+}
+
+.logo{
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  overflow:hidden;
+  background:white;
+  padding:4px;
+  transition: transform 0.3s;
+}
+
+.logo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.logo:hover{
+  transform: rotate(10deg) scale(1.05);
+}
+
+.brand-text h2{
+  margin:0;
+  font-size:22px;
+  font-weight:700;
+}
+
+.brand-text small{
+  font-size:12px;
+  color:#e0f0ea;
+}
+
+nav ul{
+  display:flex;
+  list-style:none;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+nav li{
+  margin:0;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  font-weight:600;
+  padding:10px 16px;
+  border-radius:30px;
+  transition:0.3s;
+  white-space:nowrap;
+}
+
+nav a:hover{
+  background:rgba(255,255,255,.2);
+  transform:translateY(-2px);
+}
+
+/* ===== BOTONES CTA ===== */
+.cta{
+  background:white;
+  color:var(--dark);
+}
+
+/* ===== HAMBURGER MENU ===== */
+.menu-toggle {
+  display: none; /* oculto por defecto en pantallas grandes */
+  font-size:28px;
+  cursor:pointer;
+  color:white;
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  overflow: hidden;
+  margin-top:20px;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(120deg, #1f7a5c, #29a07b, #bff0dc);
+  animation: gradientMove 15s ease infinite;
+  z-index:0;
+}
+
+.hero-inner {
+  position: relative;
+  z-index:1; 
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:40px;
+  flex-wrap:wrap;
+}
+
+@keyframes gradientMove {
+  0% { transform: rotate(0deg) translate(0,0); }
+  50% { transform: rotate(45deg) translate(20px,20px); }
+  100% { transform: rotate(0deg) translate(0,0); }
+}
+
+.hero h2{
+  font-size:42px;
+  margin-bottom:14px;
+}
+
+.hero p{font-size:18px;margin-bottom:30px}
+
+.btn{
+  padding:14px 32px;
+  border-radius:50px;
+  display:inline-block;
+  text-decoration:none;
+  font-weight:700;
+  margin-right:10px;
+  transition:.3s;
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,var(--primary),#02140f);
+  color:white;
+}
+
+.btn-outline{
+  border:2px solid var(--primary);
+  color:var(--primary);
+}
+
+.btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 12px 30px rgba(0,0,0,.2);
+}
+
+.hero-photo img{
+  width:100%;
+  max-width:400px;
+  border-radius:24px;
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+/* ===== SECCIONES ===== */
+section{
+  margin-top:80px;
+  padding:60px;
+  background:white;
+  border-radius:30px;
+  box-shadow:var(--shadow);
+}
+
+h3{
+  text-align:center;
+  font-size:36px;
+  margin-bottom:40px;
+  color:var(--primary);
+}
+
+/* ===== MENU ===== */
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:28px;
+}
+
+.card{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  background:var(--bg);
+  padding:20px;
+  border-radius:22px;
+}
+
+.card img{
+  width:120px;
+  height:120px;
+  border-radius:18px;
+  object-fit:cover;
+}
+
+.price{font-weight:800;color:var(--primary)}
+
+/* ===== GALERÍA ===== */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+
+.gallery img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  border-radius:22px;
+}
+
+/* ===== CONTACTO ===== */
+.contact-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:30px;
+}
+
+.contact-card{
+  background:var(--bg);
+  padding:30px;
+  border-radius:24px;
+  text-align:center;
+  box-shadow:0 12px 24px rgba(0,0,0,0.1);
+  transition:0.3s;
+}
+
+.contact-card:hover{
+  transform: translateY(-5px);
+  box-shadow:0 20px 40px rgba(0,0,0,0.15);
+}
+
+.contact-card img{
+  width:50px;
+  height:50px;
+  margin-bottom:15px;
+}
+
+.contact-card p{
+  font-size:16px;
+  margin:0;
+  line-height:1.5;
+}
+
+.contact-card a{
+  text-decoration:none;
+  color:var(--primary);
+  font-weight:600;
+}
+
+.contact-card a:hover{
+  color:var(--dark);
+}
+
+.contact-whatsapp{border-top:4px solid #25D366;}
+.contact-email{border-top:4px solid #EA4335;}
+.contact-facebook{border-top:4px solid #1877F2;}
+.contact-instagram{border-top:4px solid #C13584;}
+.contact-direccion{border-top:4px solid var(--primary);}
+
+/* ===== WHATSAPP ===== */
+.whatsapp{
+  position:fixed;
+  bottom:24px;
+  right:24px;
+  width:70px;
+  height:70px;
+  background:#25d366;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+
+.whatsapp img{width:36px}
+
+/* ===== FOOTER ===== */
+footer{
+  margin-top:80px;
+  text-align:center;
+  color:white;
+  background:linear-gradient(90deg,var(--dark),var(--primary));
+  padding:30px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .hero-inner{
+    flex-direction:column;
+    gap:30px;
+    text-align:center;
+  }
+  .menu-grid{
+    grid-template-columns:1fr;
+  }
+  .gallery{
+    grid-template-columns:1fr 1fr;
+  }
+  .contact-grid{
+    grid-template-columns:1fr;
+  }
+  section{
+    padding:40px 20px;
+  }
+}
+
+/* ===== MOVIL ===== */
+@media(max-width:520px){
+  header .nav{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:10px;
+  }
+  .brand{
+    flex-direction:row;
+    align-items:center;
+    gap:10px;
+  }
+  .brand-text h2{
+    font-size:18px;
+  }
+  .brand-text small{
+    font-size:11px;
+  }
+  nav ul{
+    flex-direction:column;
+    width:100%;
+    gap:0;
+    margin-top:8px;
+    display:none;
+    background:var(--dark);
+    border-radius:12px;
+  }
+  nav ul.active{
+    display:flex;
+  }
+  nav li{
+    width:100%;
+  }
+  nav a{
+    padding:12px;
+    display:block;
+    width:100%;
+    text-align:left;
+  }
+  .menu-toggle{
+    display: block; /* mostrar solo en móviles */
+  }
+
+  .hero h2{
+    font-size:28px;
+  }
+  .hero p{
+    font-size:16px;
+  }
+  .btn{
+    width:100%;
+    text-align:center;
+    margin-bottom:10px;
+  }
+  .gallery img{
+    height:160px;
+  }
+  .card{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .card img{
+    width:100%;
+    height:auto;
+    margin-bottom:12px;
+  }
+}
+
+/* ===== GALERÍA 3D ===== */
+.carousel-3d {
+  perspective: 1200px;
+  max-width: 100%;
+  margin: auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.slides-3d {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding-bottom: 10px;
+}
+
+.slides-3d img {
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+  flex-shrink: 0;
+  border-radius: 22px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  transition: transform 0.6s ease, box-shadow 0.6s ease;
+  cursor: pointer;
+  object-fit: cover;
+}
+
+.slides-3d img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+}
+
+/* Botones del carrusel */
+button.prev, button.next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.3);
+  color: white;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 28px;
+  z-index: 10;
+  transition: 0.3s;
+}
+
+button.prev:hover, button.next:hover {
+  background: rgba(0,0,0,0.6);
+}
+
+button.prev { left: 10px; }
+button.next { right: 10px; }
+
+/* ===== RESPONSIVE GALERÍA 3D ===== */
+@media(max-width:900px){
+  .slides-3d img { width: 220px; }
+}
+
+@media(max-width:520px){
+  .slides-3d img { width: 150px; }
+}
+.reserva-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  max-width: 600px;
+  margin: auto;
+}
+
+.reserva-field {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 180px; /* ancho mínimo 180px, se adapta */
+}
+
+.reserva-field label {
+  margin-bottom: 6px;
+  font-weight:600;
+}
+
+.reserva-field input {
+  padding:10px 12px;
+  border-radius:12px;
+  border:1px solid #ccc;
+  font-size:16px;
+  outline:none;
+  width:100%;
+}
+
+#resBtn {
+  flex-basis:100%; /* ocupa toda la fila */
+  margin-top:10px;
+}
+
+</style>
+
+
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="container nav">
+    <div class="brand">
+      
+      <div><div class="logo"><img src="https://cdn-icons-png.flaticon.com/512/415/415733.png"></div>
+        <h2>Cafetería Verde Alga</h2>
+        <small>Café artesanal premium</small>
+      </div>
+    </div>
+    <nav>
+      <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+      <ul id="nav-menu">
+        <li><a href="#menu">Menú</a></li>
+        <li><a href="menu.html">Catalogo Completo</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#reservar">Reserva</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <h2>El mejor café de la ciudad</h2>
+      <p>Sabores naturales, ambiente cálido, atención premium.</p>
+    <a class="btn btn-primary" href="#menu">Ver Menú</a>
+<a class="btn btn-outline" href="#reservar">Reservar</a>
+
+    </div>
+    <div class="hero-photo">
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93">
+    </div>
+  </div>
+</section>
+
+<!-- Sección MENÚ con botón agregado -->
+<section id="menu">
+  <h3>Menú destacado</h3>
+  <div class="menu-grid">
+    <div class="card"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348"><div><h4>Espresso</h4><p class="price">Gs. 6.000</p></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93"><div><h4>Capuchino</h4><p class="price">Gs. 10.000</p></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1541167760496-1628856ab772"><div><h4>Medialuna</h4><p class="price">Gs. 4.000</p></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1551024601-bec78aea704b"><div><h4>Torta del día</h4><p class="price">Gs. 14.000</p></div></div>
+  </div>
+  <!-- NUEVO BOTÓN -->
+  <div style="text-align:center; margin-top:30px;">
+    <a class="btn btn-primary" href="menu.html">Ver menú completo ➜</a>
+  </div>
+</section>
+
+<!-- NUEVA SECCIÓN NOSOTROS -->
+<section id="nosotros">
+  <h3>Nosotros</h3>
+  <div style="max-width:800px; margin:auto; text-align:center; font-size:18px; line-height:1.7;">
+    <p>
+      En Cafetería Verde Alga nos apasiona ofrecer café artesanal de la más alta calidad. 
+      Seleccionamos granos de origen premium, cuidamos cada detalle en la preparación y creamos un ambiente cálido y acogedor 
+      para que disfrutes de momentos únicos con tus amigos y familiares. Nuestra misión es combinar sabor, tradición y atención personalizada en cada taza.
+    </p>
+  </div>
+</section>
+
+
+<section id="galeria">
+  <h3>Galería</h3>
+  <div class="carousel-3d">
+    <div class="slides-3d">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085" class="active">
+      <img src="https://images.unsplash.com/photo-1510627498534-cf7e9002facc">
+      <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0">
+    </div>
+    <button class="prev">&#10094;</button>
+    <button class="next">&#10095;</button>
+  </div>
+</section>
+
+
+
+<section id="reservar">
+  <h3>Reservar mesa</h3>
+  <div class="reserva-container">
+    <div class="reserva-field">
+      <label for="resDate">Fecha:</label>
+      <input type="date" id="resDate">
+    </div>
+    <div class="reserva-field">
+      <label for="resTime">Hora:</label>
+      <input type="time" id="resTime">
+    </div>
+    <div class="reserva-field">
+      <label for="resPeople">Número de personas:</label>
+      <input type="number" id="resPeople" min="1" value="1">
+    </div>
+    <button class="btn btn-primary" id="resBtn">Reservar por WhatsApp</button>
+  </div>
+</section>
+
+
+<section id="contacto">
+  <h3>Contacto</h3>
+  <div class="contact-grid">
+
+    <!-- WhatsApp -->
+    <div class="contact-card contact-whatsapp">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+      <p><strong>WhatsApp:</strong> <a href="https://wa.me/595981000000" target="_blank">+595 981 000 000</a></p>
+    </div>
+
+    <!-- Email -->
+    <div class="contact-card contact-email">
+      <img src="https://cdn-icons-png.flaticon.com/512/561/561127.png" alt="Email">
+      <p><strong>Email:</strong> <a href="mailto:hola@verdealga.com">hola@verdealga.com</a></p>
+    </div>
+
+    <!-- Facebook -->
+    <div class="contact-card contact-facebook">
+      <img src="https://cdn-icons-png.flaticon.com/512/145/145802.png" alt="Facebook">
+      <p><strong>Facebook:</strong> <a href="https://www.facebook.com/verdealga" target="_blank">facebook.com/verdealga</a></p>
+    </div>
+
+    <!-- Instagram -->
+    <div class="contact-card contact-instagram">
+      <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram">
+      <p><strong>Instagram:</strong> <a href="https://www.instagram.com/verdealga" target="_blank">@verdealga</a></p>
+    </div>
+
+    <!-- Dirección y Horarios -->
+    <div class="contact-card contact-direccion" style="grid-column:1/-1;">
+      <img src="https://cdn-icons-png.flaticon.com/512/684/684908.png" alt="Ubicación">
+      <p><strong>Dirección:</strong> Av. España 1234, Asunción, Paraguay</p>
+      <p><strong>Horarios:</strong><br>
+        Lunes a Viernes: 07:00 - 21:00<br>
+        Sábados: 08:00 - 23:00<br>
+        Domingos: 08:00 - 18:00
+      </p>
+      <iframe 
+        width="100%" 
+        height="200" 
+        style="border:0; border-radius:16px; margin-top:10px;" 
+        loading="lazy" 
+        allowfullscreen 
+        src="https://www.google.com/maps?q=Av.+España+1234,+Asunción,+Paraguay&output=embed">
+      </iframe>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<a class="whatsapp" href="https://wa.me/595981000000" target="_blank">
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">
+</a>
+
+<footer>© Cafetería Verde Alga</footer>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('nav-menu');
+  toggle.addEventListener('click', () => {
+    menu.classList.toggle('active');
+  });
+
+   document.getElementById('resBtn').addEventListener('click', function(){
+    const d = document.getElementById('resDate').value;
+    const t = document.getElementById('resTime').value;
+    const p = document.getElementById('resPeople').value;
+    if(!d || !t || !p){ 
+      alert('Por favor completá todos los campos'); 
+      return; 
+    }
+    const msg = `Reserva para ${p} persona(s) el ${d} a las ${t}`;
+    window.open(`https://wa.me/595981000000?text=${encodeURIComponent(msg)}`, '_blank');
+  });
+
+ const slides3d = document.querySelector('.slides-3d');
+const slides = document.querySelectorAll('.slides-3d img');
+let index3d = 0;
+
+document.querySelector('.next').addEventListener('click', () => {
+  index3d = (index3d + 1) % slides.length;
+  updateCarousel();
+});
+
+document.querySelector('.prev').addEventListener('click', () => {
+  index3d = (index3d - 1 + slides.length) % slides.length;
+  updateCarousel();
+});
+
+function updateCarousel() {
+  const slideWidth = slides[0].clientWidth + 20; // ancho + margin
+  slides3d.style.transform = `translateX(-${index3d * slideWidth}px)`;
+}
+</script>
+</body>
+</html>
